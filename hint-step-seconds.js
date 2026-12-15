@@ -1,1 +1,0 @@
-const hintStepSeconds = 2;

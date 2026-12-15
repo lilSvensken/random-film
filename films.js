@@ -1,27 +1,58 @@
 const films = [
   {
+    part: '1',
+    shortTitle: 'Философский камень',
     title: 'Гарри Поттер и философский камень',
     embedUrl: 'https://api.datavex.ws/embed/movie/383',
     durationSeconds: 9141.339844,
   },
   {
+    part: '2',
+    shortTitle: 'Тайная комната',
     title: 'Гарри Поттер и Тайная комната',
     embedUrl: 'https://api.datavex.ws/embed/movie/384',
     durationSeconds: 9656.2,
   },
   {
+    part: '3',
+    shortTitle: 'Узник Азкабана',
     title: 'Гарри Поттер и узник Азкабана',
     embedUrl: 'https://api.datavex.ws/embed/movie/385',
     durationSeconds: 8502.2,
   },
   {
+    part: '4',
+    shortTitle: 'Кубок огня',
     title: 'Гарри Поттер и Кубок огня',
     embedUrl: 'https://api.datavex.ws/embed/movie/386',
     durationSeconds: 9425.5,
   },
   {
+    part: '5',
+    shortTitle: 'Орден Феникса',
     title: 'Гарри Поттер и Орден Феникса',
     embedUrl: 'https://api.datavex.ws/embed/movie/387',
     durationSeconds: 8294.5,
+  },
+  {
+    part: '6',
+    shortTitle: 'Принц-полукровка',
+    title: 'Гарри Поттер и Принц-полукровка',
+    embedUrl: 'https://api.datavex.ws/embed/movie/388',
+    durationSeconds: 9210.739,
+  },
+  {
+    part: '7.1',
+    shortTitle: 'Дары смерти, ч. 1',
+    title: 'Гарри Поттер и Дары смерти. Часть 1',
+    embedUrl: 'https://api.datavex.ws/embed/movie/389',
+    durationSeconds: 8765.245,
+  },
+  {
+    part: '7.2',
+    shortTitle: 'Дары смерти, ч. 2',
+    title: 'Гарри Поттер и Дары смерти. Часть 2',
+    embedUrl: 'https://api.datavex.ws/embed/movie/390',
+    durationSeconds: 7826.278,
   },
 ];
