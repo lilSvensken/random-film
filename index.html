@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Угадай фильм</title>
+  <style>
+    #preview-window {
+      height: 360px;
+      overflow: hidden;
+      overflow: clip;
+    }
+
+    /* Clip the share bar above the video and the timeline below it. */
+    #preview {
+      display: block;
+      position: relative;
+      top: -56px;
+      width: 100%;
+      height: 496px;
+      border: 0;
+    }
+  </style>
+  <script src="films.js" defer></script>
+  <script src="hint-step-seconds.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Угадай фильм</h1>
+    <button id="new-round" type="button">Случайный момент</button>
+
+    <section id="round" hidden>
+      <div id="preview-window">
+        <iframe id="preview" title="Видеопредпросмотр"
+          sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"
+          allow="fullscreen 'none'; picture-in-picture 'none'"></iframe>
+      </div>
+      <p>Нажми ▶ и через секунду нажми на видео ещё раз, чтобы поставить его на паузу.</p>
+      <p><button id="show-more" type="button" disabled>Показать ещё (+2 сек.)</button></p>
+      <details id="timecode-details">
+        <summary>Показать таймкод</summary>
+        <p>Таймкод <output id="timecode"></output></p>
+        <p><a id="open-player" target="_blank" rel="noopener noreferrer">Открыть плеер в новой вкладке</a></p>
+      </details>
+
+      <form id="guess-form">
+        <label for="guess">Какой это фильм?</label>
+        <select id="guess" required>
+          <option value="">Выбрать фильм</option>
+        </select>
+        <button id="submit-guess" type="submit">Проверить</button>
+      </form>
+      <p id="result" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
