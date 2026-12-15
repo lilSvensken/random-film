@@ -1,7 +1,9 @@
 function initializeQuiz() {
-  let startRound = document.querySelector('#start-round');
-  let skipRound = document.querySelector('#skip-round');
-  let nextRound = document.querySelector('#next-round');
+  let newRound = document.querySelector('#new-round');
+  let watch = document.querySelector('#watch');
+  let poster = document.querySelector('#poster');
+  let playbackAction = document.querySelector('#playback-action');
+  let previewWindow = document.querySelector('.preview-window');
   let preview = document.querySelector('#preview');
   let guessForm = document.querySelector('#guess-form');
   let answers = document.querySelector('#answers');
@@ -26,7 +28,7 @@ function initializeQuiz() {
     number.className = 'choice-number';
     number.textContent = film.part;
     name.className = 'choice-name';
-    name.textContent = film.shortTitle;
+    name.textContent = film.shortTitle.replace(', ч. ', ',\nч. ');
 
     label.append(number, name);
     card.append(input, label);
@@ -50,18 +52,17 @@ function initializeQuiz() {
     answers.disabled = false;
     submitGuess.disabled = true;
     submitGuess.hidden = false;
-    startRound.hidden = true;
-    nextRound.hidden = true;
-    skipRound.hidden = false;
+    if (document.activeElement === watch) previewWindow.focus({ preventScroll: true });
+    poster.hidden = true;
+    playbackAction.textContent = 'Нажми кнопку воспроизведения в плеере.';
+    preview.removeAttribute('aria-hidden');
+    preview.tabIndex = 0;
     preview.src = playerUrl.href;
-    preview.hidden = false;
-    preview.focus({ preventScroll: true });
-    preview.parentElement.scrollIntoView({ block: 'nearest' });
+    previewWindow.scrollIntoView({ block: 'nearest' });
   }
 
-  startRound.addEventListener('click', openRound);
-  skipRound.addEventListener('click', openRound);
-  nextRound.addEventListener('click', openRound);
+  newRound.addEventListener('click', openRound);
+  watch.addEventListener('click', openRound);
 
   guessForm.addEventListener('change', () => {
     submitGuess.disabled = !guessForm.elements.guess.value;
@@ -80,10 +81,8 @@ function initializeQuiz() {
     result.dataset.feedback = guessed ? 'correct' : 'incorrect';
     result.textContent = guessed ? `Верно! ${film.title}.` : `Правильный ответ — ${film.title}.`;
     answers.disabled = true;
-    skipRound.hidden = true;
     submitGuess.hidden = true;
-    nextRound.hidden = false;
-    nextRound.focus({ preventScroll: true });
+    result.focus({ preventScroll: true });
   });
 }
 

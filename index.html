@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4ead6">
+  <meta name="theme-color" content="#f8efe4">
   <title>Угадай фильм за секунду · Гарри Поттер</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,600&amp;family=PT+Sans:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js?65" async></script>
   <script src="films.js" defer></script>
@@ -16,25 +16,32 @@
 <body>
   <main class="newspaper">
     <header class="masthead">
-      <p class="edition"><span>Гарри Поттер</span></p>
-      <h1>Угадай фильм <em>за секунду</em></h1>
+      <p class="edition">Гарри Поттер</p>
+      <h1>Угадай фильм<br>за секунду</h1>
     </header>
 
     <section class="screening" aria-label="Случайный кинокадр">
-      <div class="film-frame">
-        <div class="preview-window">
-          <button class="poster" id="start-round" type="button">
-            <span class="poster-play" aria-hidden="true"></span>
-            <span class="poster-label">Открыть кадр</span>
-          </button>
-          <iframe id="preview" title="Видеоплеер" hidden
-            sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"
+      <div class="screening-controls">
+        <button class="action random-action" id="new-round" type="button">
+          Случайный момент <span class="icon refresh-icon" aria-hidden="true"></span>
+        </button>
+        <p class="playback-tip" id="playback-tip">
+          <span id="playback-action">Нажми «Смотреть».</span> Через секунду нажми на видео ещё раз, чтобы поставить на паузу.
+        </p>
+      </div>
+      <div class="preview-window" tabindex="-1">
+        <div class="player-viewport">
+          <iframe id="preview" title="Видеоплеер" aria-describedby="playback-tip" aria-hidden="true"
+            tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"
             allow="fullscreen 'none'; picture-in-picture 'none'"></iframe>
         </div>
-      </div>
-      <div class="screening-note">
-        <p>Запусти видео и поставь его на паузу через секунду.</p>
-        <button class="skip-round" id="skip-round" type="button" hidden>Другой кадр <span aria-hidden="true">↻</span></button>
+        <div class="poster" id="poster">
+          <img class="poster-owl" src="assets/owl-letter.webp" width="600" height="750" alt="">
+          <button class="watch-button" id="watch" type="button" aria-describedby="playback-tip">
+            <span class="watch-disc" aria-hidden="true"><span class="icon play-icon"></span></span>
+            Смотреть
+          </button>
+        </div>
       </div>
     </section>
 
@@ -43,11 +50,8 @@
         <legend>Какая это часть?</legend>
         <div class="choices" id="choices"></div>
       </fieldset>
-      <p class="result" id="result" role="status" aria-atomic="true"></p>
-      <div class="form-actions">
-        <button class="action" id="submit-guess" type="submit" disabled>Проверить</button>
-        <button class="action" id="next-round" type="button" hidden>Следующий кадр <span aria-hidden="true">→</span></button>
-      </div>
+      <p class="result" id="result" role="status" aria-atomic="true" tabindex="-1"></p>
+      <button class="action submit-action" id="submit-guess" type="submit" disabled>Проверить ответ</button>
     </form>
   </main>
 </body>
