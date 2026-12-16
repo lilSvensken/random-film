@@ -113,36 +113,18 @@ function initializeQuiz() {
   });
 }
 
-function initializePlaybackHelp() {
-  let info = document.querySelector('.playback-info');
-  let button = document.querySelector('#demo-info');
+function initializeBetaToast() {
+  let toast = document.querySelector('#beta-toast');
+  let toastTimer;
 
-  function allowTooltip() {
-    delete info.dataset.dismissed;
+  function showToast() {
+    window.clearTimeout(toastTimer);
+    toast.innerHTML  = 'Игра сейчас в бета-версии. В бесплатном стороннем плеере <b>возможна реклама</b>. Если мешает реклама, попробуйте <b>запустить Telegram с ПК</b>';
+    toastTimer = window.setTimeout(() => {
+      toast.textContent = '';
+    }, 6000);
   }
-
-  function dismissTooltip() {
-    delete info.dataset.open;
-    info.dataset.dismissed = '';
-  }
-
-  info.addEventListener('pointerenter', allowTooltip);
-  button.addEventListener('focus', allowTooltip);
-  button.addEventListener('blur', dismissTooltip);
-  button.addEventListener('click', () => {
-    if (info.hasAttribute('data-open')) {
-      dismissTooltip();
-      return;
-    }
-    allowTooltip();
-    info.dataset.open = '';
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (!info.contains(event.target)) dismissTooltip();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') dismissTooltip();
-  });
+  setTimeout(() => showToast(), 2000)
 }
 
 function initializeTelegram() {
@@ -161,7 +143,7 @@ function initializeTelegram() {
 }
 
 initializeQuiz();
-initializePlaybackHelp();
+initializeBetaToast();
 if (window.Telegram?.WebApp) {
   initializeTelegram();
 } else {

@@ -23,6 +23,7 @@
         <p class="edition">Гарри Поттер</p>
       </div>
       <h1>Угадай фильм<br>за секунду</h1>
+      <p class="beta-toast" id="beta-toast" role="status"></p>
     </header>
 
     <section class="screening" aria-label="Случайный кинокадр">
@@ -30,19 +31,9 @@
         <button class="action random-action" id="new-round" type="button">
           Случайный момент <span class="icon refresh-icon" aria-hidden="true"></span>
         </button>
-        <div class="playback-help">
-          <p class="playback-tip" id="playback-tip">
-            Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span>. Через секунду поставь на паузу.
-          </p>
-          <div class="playback-info">
-            <button class="info-button" id="demo-info" type="button" aria-label="О деморежиме" aria-describedby="demo-tooltip">
-              <span class="icon info-icon" aria-hidden="true"></span>
-            </button>
-            <span class="info-tooltip" id="demo-tooltip" role="tooltip">
-              Игра в деморежиме. Пока видео нужно ставить на паузу вручную.
-            </span>
-          </div>
-        </div>
+        <p class="playback-tip" id="playback-tip">
+          Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span>. Через секунду поставь на паузу.
+        </p>
       </div>
       <div class="preview-window" tabindex="-1">
         <div class="player-viewport">

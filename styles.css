@@ -46,7 +46,33 @@ button:not(:disabled), .choice input:not(:disabled) + label { cursor: pointer; }
   background: var(--paper);
 }
 
-.masthead { text-align: center; }
+.masthead {
+  position: relative;
+  text-align: center;
+}
+
+.beta-toast {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline: 0;
+  max-inline-size: 26rem;
+  max-block-size: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: 8px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #fffaf3;
+  box-shadow: 0 3px 8px #2b122018;
+  font-size: clamp(0.75rem, 3.8cqi, 1rem);
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  top: 20px;
+}
+
+.beta-toast:empty { opacity: 0; }
 
 .masthead-top {
   display: grid;
@@ -128,21 +154,15 @@ h1 {
   width: 21px;
 }
 
-.playback-help {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  margin: 4px 0 9px;
-}
-
 .playback-tip {
-  margin: 0;
+  margin: 4px 0 9px;
+  padding-block: 7px;
   color: var(--muted);
   font-size: clamp(0.825rem, 3.85cqi, 1rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.35;
+  text-align: center;
 }
 
 .tip-play-icon {
@@ -150,47 +170,6 @@ h1 {
   display: inline-block;
   width: 0.9em;
   vertical-align: -0.07em;
-}
-
-.playback-info { position: relative; }
-
-.info-button {
-  display: grid;
-  width: 32px;
-  aspect-ratio: 1;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--wine);
-}
-
-.info-button:hover { background: #751d3910; }
-
-.info-icon {
-  --icon-image: url("assets/info-bold.svg");
-  width: 19px;
-}
-
-.info-tooltip {
-  position: absolute;
-  z-index: 2;
-  inset-block-end: 100%;
-  inset-inline-end: 0;
-  width: min(230px, 76cqi);
-  padding: 9px 11px;
-  border: 1px solid var(--edge);
-  border-radius: 9px;
-  background: #fffaf3;
-  box-shadow: 0 4px 12px #2b122027;
-  color: var(--ink);
-  font-size: 0.8rem;
-  visibility: hidden;
-}
-
-.playback-info:not([data-dismissed]):is(:hover, :focus-within, [data-open]) .info-tooltip {
-  visibility: visible;
 }
 
 .preview-window {
