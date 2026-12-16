@@ -45,8 +45,29 @@ button:not(:disabled), .choice input:not(:disabled) + label { cursor: pointer; }
 
 .masthead { padding-inline-start: 4px; }
 
+.masthead-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.catalog-home {
+  display: grid;
+  width: 44px;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--wine);
+  border-radius: 10px;
+  color: var(--wine);
+  background: #fff6ea;
+}
+
+.catalog-home:hover { background: #f0dfd5; }
+
 .edition {
-  margin: 0 0 24px;
+  margin: 0;
   color: var(--wine);
   font-size: clamp(0.95rem, 4.5vw, 1.25rem);
   font-weight: 700;
@@ -97,6 +118,11 @@ h1 {
 .refresh-icon {
   --icon-image: url("assets/arrow-clockwise-bold.svg");
   width: 1.08em;
+}
+
+.catalog-home-icon {
+  --icon-image: url("assets/house-bold.svg");
+  width: 21px;
 }
 
 .playback-tip {
@@ -298,8 +324,4 @@ h1 {
     padding-inline: 25px;
     border-radius: 19px;
   }
-}
-
-@media (max-width: 350px) {
-  .edition { margin-bottom: 19px; }
 }
