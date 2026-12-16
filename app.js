@@ -2,7 +2,6 @@ function initializeQuiz() {
   let newRound = document.querySelector('#new-round');
   let watch = document.querySelector('#watch');
   let poster = document.querySelector('#poster');
-  let playbackAction = document.querySelector('#playback-action');
   let previewWindow = document.querySelector('.preview-window');
   let preview = document.querySelector('#preview');
   let guessForm = document.querySelector('#guess-form');
@@ -10,7 +9,28 @@ function initializeQuiz() {
   let choices = document.querySelector('#choices');
   let submitGuess = document.querySelector('#submit-guess');
   let result = document.querySelector('#result');
+  let correctScore = document.querySelector('#score-correct');
+  let incorrectScore = document.querySelector('#score-incorrect');
+  let scoreKey = `${location.pathname}:guess-score`;
+  let score = { correct: 0, incorrect: 0 };
   let correctFilmIndex = null;
+
+  try {
+    let savedScore = JSON.parse(sessionStorage.getItem(scoreKey));
+    if (Number.isSafeInteger(savedScore?.correct) && savedScore.correct >= 0 &&
+        Number.isSafeInteger(savedScore?.incorrect) && savedScore.incorrect >= 0) {
+      score = savedScore;
+    }
+  } catch {
+    // Keep an in-memory score if browser storage is unavailable.
+  }
+
+  function renderScore() {
+    correctScore.textContent = String(score.correct);
+    incorrectScore.textContent = String(score.incorrect);
+  }
+
+  renderScore();
 
   let cards = films.map((film, index) => {
     let card = document.createElement('div');
@@ -54,7 +74,6 @@ function initializeQuiz() {
     submitGuess.hidden = false;
     if (document.activeElement === watch) previewWindow.focus({ preventScroll: true });
     poster.hidden = true;
-    playbackAction.textContent = 'Нажми кнопку воспроизведения в плеере.';
     preview.removeAttribute('aria-hidden');
     preview.tabIndex = 0;
     preview.src = playerUrl.href;
@@ -82,7 +101,47 @@ function initializeQuiz() {
     result.textContent = guessed ? `Верно! ${film.title}.` : `Правильный ответ — ${film.title}.`;
     answers.disabled = true;
     submitGuess.hidden = true;
+    if (guessed) score.correct += 1;
+    else score.incorrect += 1;
+    renderScore();
+    try {
+      sessionStorage.setItem(scoreKey, JSON.stringify(score));
+    } catch {
+      // The current page can still keep score in memory.
+    }
     result.focus({ preventScroll: true });
+  });
+}
+
+function initializePlaybackHelp() {
+  let info = document.querySelector('.playback-info');
+  let button = document.querySelector('#demo-info');
+
+  function allowTooltip() {
+    delete info.dataset.dismissed;
+  }
+
+  function dismissTooltip() {
+    delete info.dataset.open;
+    info.dataset.dismissed = '';
+  }
+
+  info.addEventListener('pointerenter', allowTooltip);
+  button.addEventListener('focus', allowTooltip);
+  button.addEventListener('blur', dismissTooltip);
+  button.addEventListener('click', () => {
+    if (info.hasAttribute('data-open')) {
+      dismissTooltip();
+      return;
+    }
+    allowTooltip();
+    info.dataset.open = '';
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!info.contains(event.target)) dismissTooltip();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') dismissTooltip();
   });
 }
 
@@ -92,9 +151,17 @@ function initializeTelegram() {
 
   webApp.ready();
   webApp.expand();
+
+  let channel = document.querySelector('#channel-link');
+  channel.addEventListener('click', (event) => {
+    if (!webApp.openTelegramLink) return;
+    webApp.openTelegramLink(channel.href);
+    event.preventDefault();
+  });
 }
 
 initializeQuiz();
+initializePlaybackHelp();
 if (window.Telegram?.WebApp) {
   initializeTelegram();
 } else {

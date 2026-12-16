@@ -30,9 +30,19 @@
         <button class="action random-action" id="new-round" type="button">
           Случайный момент <span class="icon refresh-icon" aria-hidden="true"></span>
         </button>
-        <p class="playback-tip" id="playback-tip">
-          <span id="playback-action">Нажми «Смотреть».</span> Через секунду нажми на видео ещё раз, чтобы поставить на паузу.
-        </p>
+        <div class="playback-help">
+          <p class="playback-tip" id="playback-tip">
+            Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span>. Через секунду поставь на паузу.
+          </p>
+          <div class="playback-info">
+            <button class="info-button" id="demo-info" type="button" aria-label="О деморежиме" aria-describedby="demo-tooltip">
+              <span class="icon info-icon" aria-hidden="true"></span>
+            </button>
+            <span class="info-tooltip" id="demo-tooltip" role="tooltip">
+              Игра в деморежиме. Пока видео нужно ставить на паузу вручную.
+            </span>
+          </div>
+        </div>
       </div>
       <div class="preview-window" tabindex="-1">
         <div class="player-viewport">
@@ -58,6 +68,19 @@
       <p class="result" id="result" role="status" aria-atomic="true" tabindex="-1"></p>
       <button class="action submit-action" id="submit-guess" type="submit" disabled>Проверить ответ</button>
     </form>
+
+    <section class="session-score" aria-labelledby="score-heading">
+      <h2 id="score-heading">Счёт за сессию</h2>
+      <dl>
+        <div><dt>Верно</dt><dd id="score-correct">0</dd></div>
+        <div><dt>Неверно</dt><dd id="score-incorrect">0</dd></div>
+      </dl>
+    </section>
+
+    <footer class="game-footer">
+      <p>Игра сейчас в beta-версии.<br/>Видео открывается в бесплатном стороннем плеере, поэтому стопкадр приходится ставить вручную. Ваша подписка на канал <a href="https://t.me/takoekino_tg" target="_blank" rel="noopener">«Такое кино»</a> поможет нам перейти на свои серверы и стать лучше для вас 💙</p>
+      <a id="channel-link" href="https://t.me/takoekino_tg" target="_blank" rel="noopener" class="game-footer-link">Подписаться на «Такое кино» ↗</a>
+    </footer>
   </main>
 </body>
 </html>
