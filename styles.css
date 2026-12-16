@@ -51,28 +51,51 @@ button:not(:disabled), .choice input:not(:disabled) + label { cursor: pointer; }
   text-align: center;
 }
 
-.beta-toast {
+.beta-dialog {
   position: fixed;
-  z-index: 1;
-  inset-block-start: 0;
-  inset-inline: 0;
-  max-inline-size: 26rem;
-  max-block-size: 100%;
-  overflow: hidden;
-  margin: 0 auto;
-  padding: 8px 11px;
+  inset: 0;
+  width: min(26rem, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 20px 22px 22px;
   border: 1px solid var(--edge);
-  border-radius: 10px;
+  border-radius: 14px;
   background: #fffaf3;
-  box-shadow: 0 3px 8px #2b122018;
-  font-size: clamp(0.75rem, 3.8cqi, 1rem);
-  line-height: 1.35;
-  text-align: left;
-  pointer-events: none;
-  top: 20px;
+  box-shadow: 0 8px 28px #2b122035;
+  color: var(--ink);
 }
 
-.beta-toast:empty { opacity: 0; }
+.beta-dialog::backdrop { background: #2b122066; }
+
+.beta-dialog h2 {
+  margin: 0 0 9px;
+  font: 700 1.15rem/1.25 var(--display);
+}
+
+.beta-dialog p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.beta-dialog form {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.beta-dismiss {
+  min-width: 104px;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wine);
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.beta-dismiss:hover { background: #5d132d; }
 
 .masthead-top {
   display: grid;
@@ -263,6 +286,7 @@ h1 {
   padding: 0;
   font: 700 clamp(1.35rem, 7.9cqi, 2rem)/1.17 var(--display);
   letter-spacing: -0.01em;
+  text-align: center;
 }
 
 .choices {

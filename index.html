@@ -23,7 +23,6 @@
         <p class="edition">Гарри Поттер</p>
       </div>
       <h1>Угадай фильм<br>за секунду</h1>
-      <p class="beta-toast" id="beta-toast" role="status"></p>
     </header>
 
     <section class="screening" aria-label="Случайный кинокадр">
@@ -32,7 +31,7 @@
           Случайный момент <span class="icon refresh-icon" aria-hidden="true"></span>
         </button>
         <p class="playback-tip" id="playback-tip">
-          Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span>. Через секунду поставь на паузу.
+          Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span> и через секунду поставь на паузу
         </p>
       </div>
       <div class="preview-window" tabindex="-1">
@@ -73,5 +72,29 @@
       <a id="channel-link" href="https://t.me/takoekino_tg" target="_blank" rel="noopener" class="game-footer-link">Подписаться на «Такое кино» ↗</a>
     </footer>
   </main>
+
+  <dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-heading" aria-describedby="beta-description">
+    <h2 id="beta-heading">Игра сейчас в бета-версии</h2>
+    <p id="beta-description">В бесплатном стороннем плеере <b>возможна реклама</b>. Мы не можем на это повлиять 😔 </p>
+    <br/>
+    <p>Если мешает реклама, попробуйте <b>запустить Telegram приложение с ПК</b></p>
+    <br>
+    <p>Ваша подписка на канал <a href="https://t.me/takoekino_tg" target="_blank" rel="noopener">«Такое кино»</a> поможет нам перейти на свои серверы и стать лучше для вас 💙</p>
+    <form method="dialog">
+      <button class="beta-dismiss" type="submit" autofocus>К игре<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport"
+                content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+          <meta http-equiv="X-UA-Compatible" content="ie=edge">
+          <title>Document</title>
+        </head>
+        <body>
+        
+        </body>
+        </html></button>
+    </form>
+  </dialog>
 </body>
 </html>

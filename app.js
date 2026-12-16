@@ -113,18 +113,9 @@ function initializeQuiz() {
   });
 }
 
-function initializeBetaToast() {
-  let toast = document.querySelector('#beta-toast');
-  let toastTimer;
-
-  function showToast() {
-    window.clearTimeout(toastTimer);
-    toast.innerHTML  = 'Игра сейчас в бета-версии. В бесплатном стороннем плеере <b>возможна реклама</b>. Если мешает реклама, попробуйте <b>запустить Telegram с ПК</b>';
-    toastTimer = window.setTimeout(() => {
-      toast.textContent = '';
-    }, 6000);
-  }
-  setTimeout(() => showToast(), 2000)
+function initializeBetaDialog() {
+  let dialog = document.querySelector('#beta-dialog');
+  window.setTimeout(() => dialog.showModal(), 1000);
 }
 
 function initializeTelegram() {
@@ -143,7 +134,7 @@ function initializeTelegram() {
 }
 
 initializeQuiz();
-initializeBetaToast();
+initializeBetaDialog();
 if (window.Telegram?.WebApp) {
   initializeTelegram();
 } else {
