@@ -303,7 +303,12 @@ h1 {
 }
 
 .result:not(:empty) { margin-top: 14px; }
-.result[data-feedback="correct"] { color: var(--green); }
+.result[data-feedback="correct"] {
+  color: var(--green);
+  font-size: clamp(1.125rem, 5cqi, 1.5rem);
+  text-align: center;
+  text-wrap: balance;
+}
 
 .screen-feedback {
   position: fixed;
