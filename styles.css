@@ -34,7 +34,7 @@ button:not(:disabled), .choice input:not(:disabled) + label { cursor: pointer; }
 
 .newspaper {
   container-type: inline-size;
-  max-width: 550px;
+  max-width: clamp(550px, 60vw, 720px);
   min-height: 100vh;
   min-height: var(--tg-viewport-stable-height, 100dvh);
   margin-inline: auto;
