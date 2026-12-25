@@ -72,6 +72,10 @@ function initializeQuiz() {
     effect.setAttribute('aria-hidden', 'true');
 
     if (guessed) {
+      let glow = document.createElement('div');
+      glow.className = 'success-glow';
+      effect.append(glow);
+
       // Stagger the bursts and vary each spark's trajectory.
       for (let burst = 0; burst < 5; burst++) {
         let x = 10 + burst * 20;
