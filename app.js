@@ -1,7 +1,5 @@
 function initializeQuiz() {
   let newRound = document.querySelector('#new-round');
-  let watch = document.querySelector('#watch');
-  let poster = document.querySelector('#poster');
   let previewWindow = document.querySelector('.preview-window');
   let preview = document.querySelector('#preview');
   let guessForm = document.querySelector('#guess-form');
@@ -56,7 +54,50 @@ function initializeQuiz() {
     return card;
   });
 
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function scrollBehavior() {
+    return reducedMotion.matches ? 'instant' : 'smooth';
+  }
+
+  function clearFeedback() {
+    document.querySelector('.screen-feedback')?.remove();
+  }
+
+  function showFeedback(guessed) {
+    if (reducedMotion.matches) return;
+
+    let effect = document.createElement('div');
+    effect.className = guessed ? 'screen-feedback sparks' : 'screen-feedback warning-glow';
+    effect.setAttribute('aria-hidden', 'true');
+
+    if (guessed) {
+      // Stagger the bursts and vary each spark's trajectory.
+      for (let burst = 0; burst < 5; burst++) {
+        let x = 10 + burst * 20;
+        let y = burst % 2 ? 32 : 65;
+        for (let i = 0; i < 24; i++) {
+          let spark = document.createElement('span');
+          let angle = Math.random() * Math.PI * 2;
+          let distance = 10 + Math.random() * 36;
+          spark.style.left = `${x}%`;
+          spark.style.top = `${y}%`;
+          spark.style.setProperty('--dx', `${Math.cos(angle) * distance}vmin`);
+          spark.style.setProperty('--dy', `${Math.sin(angle) * distance}vmin`);
+          spark.style.animationDelay = `${Math.abs(burst - 2) * 220 + Math.random() * 140}ms`;
+          effect.append(spark);
+        }
+      }
+    }
+
+    effect.addEventListener('animationend', (event) => {
+      if (event.target === effect) effect.remove();
+    });
+    document.body.append(effect);
+  }
+
   function openRound() {
+    clearFeedback();
     correctFilmIndex = Math.floor(Math.random() * films.length);
     let film = films[correctFilmIndex];
     let second = Math.floor(Math.random() * Math.ceil(film.durationSeconds));
@@ -72,19 +113,20 @@ function initializeQuiz() {
     answers.disabled = false;
     submitGuess.disabled = true;
     submitGuess.hidden = false;
-    if (document.activeElement === watch) previewWindow.focus({ preventScroll: true });
-    poster.hidden = true;
-    preview.removeAttribute('aria-hidden');
-    preview.tabIndex = 0;
     preview.src = playerUrl.href;
-    previewWindow.scrollIntoView({ block: 'nearest' });
   }
 
-  newRound.addEventListener('click', openRound);
-  watch.addEventListener('click', openRound);
+  openRound();
+  newRound.addEventListener('click', () => {
+    openRound();
+    previewWindow.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
+  });
 
   guessForm.addEventListener('change', () => {
     submitGuess.disabled = !guessForm.elements.guess.value;
+    if (submitGuess.getBoundingClientRect().bottom > window.innerHeight) {
+      submitGuess.scrollIntoView({ block: 'end', behavior: scrollBehavior() });
+    }
   });
 
   guessForm.addEventListener('submit', (event) => {
@@ -110,12 +152,17 @@ function initializeQuiz() {
       // The current page can still keep score in memory.
     }
     result.focus({ preventScroll: true });
+    document.querySelector('.session-score').scrollIntoView({
+      block: 'nearest',
+      behavior: scrollBehavior()
+    });
+    showFeedback(guessed);
   });
 }
 
 function initializeBetaDialog() {
   let dialog = document.querySelector('#beta-dialog');
-  window.setTimeout(() => dialog.showModal(), 1000);
+  dialog.showModal();
 }
 
 function initializeTelegram() {

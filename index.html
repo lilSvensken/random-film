@@ -31,25 +31,16 @@
           Случайный кадр <span class="icon refresh-icon" aria-hidden="true"></span>
         </button>
         <p class="playback-tip" id="playback-tip">
-          1. Кликни на кнопку «Случайный кадр»
+          1. Нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span> в плеере
           <br>
-          2. В плеере нажми <span class="icon tip-play-icon" role="img" aria-label="воспроизведение"></span> и дождись загрузки видео
-          <br>
-          3. Через секунду поставь на паузу и угадывай фильм
+          2. Через секунду поставь на паузу и угадывай фильм
         </p>
       </div>
-      <div class="preview-window" tabindex="-1">
+      <div class="preview-window">
         <div class="player-viewport">
-          <iframe id="preview" title="Видеоплеер" aria-describedby="playback-tip" aria-hidden="true"
-            tabindex="-1" scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"
+          <iframe id="preview" title="Видеоплеер" aria-describedby="playback-tip"
+            scrolling="no" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"
             allow="fullscreen 'none'; picture-in-picture 'none'"></iframe>
-        </div>
-        <div class="poster" id="poster">
-          <img class="poster-owl" src="assets/owl-letter.webp" width="600" height="750" alt="">
-          <button class="watch-button" id="watch" type="button" aria-describedby="playback-tip">
-            <span class="watch-disc" aria-hidden="true"><span class="icon play-icon"></span></span>
-            Смотреть
-          </button>
         </div>
       </div>
     </section>
